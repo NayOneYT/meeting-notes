@@ -13,5 +13,7 @@ function getPortOrThrow(name: string) {
 }
 
 export const appConfig = {
-  port: getPortOrThrow("PORT")
+  port: getPortOrThrow("PORT"),
+  openaiApiKey: getEnvOrThrow("OPENAI_API_KEY"),
+  openaiModel: getEnvOrThrow("OPENAI_MODEL")
 }
