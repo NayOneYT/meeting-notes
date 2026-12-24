@@ -138,6 +138,7 @@ function rewrite() {
           rows="1"
           class="w-full resize-none text-sm md:text-base py-3 md:py-3.5 scrollbar-thumb-[#292929] leading-5 md:leading-normal placeholder:select-none placeholder:text-[#ffffff66] scrollbar-thin"
           :class="isMultiline ? 'px-5.5 md:px-6.5' : 'pl-5.5 md:pl-6.5'"
+          @keydown.enter.exact.prevent="onSubmit"
           @input="onInput"
         />
         <button
