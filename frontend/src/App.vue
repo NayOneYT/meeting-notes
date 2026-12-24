@@ -115,7 +115,7 @@ function rewrite() {
 
 <template>
   <Toaster rich-colors position="top-center" :close-button="true" close-button-position="top-right" theme="dark" />
-  <main class="relative flex flex-wrap justify-center items-center content-center min-h-screen p-2">
+  <main class="relative flex flex-wrap justify-center items-center content-center min-h-dvh p-2">
     <!-- Фон блики -->
     <div class="hidden xl:block fixed -z-1 top-1/3 -right-40 size-125 rounded-full bg-[#13d373]/5 blur-[125px]" />
     <div class="hidden xl:block fixed -z-1 -bottom-40 left-0 w-175 h-100 rounded-full bg-[#13d373]/5 blur-[140px]" />
