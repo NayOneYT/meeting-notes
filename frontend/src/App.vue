@@ -190,7 +190,7 @@ function rewrite() {
           <!-- Резюме встречи -->
           <div
             v-if="stage === 'success'"
-            class="flex flex-col bg-[#131313] border border-[#292929] rounded-[40px] px-6 pt-2.5 pb-4 mt-2"
+            class="flex flex-col bg-[#131313] border border-[#292929] rounded-[14px] md:rounded-[16.5px] px-4 md:px-4.75 pt-1.5 md:pt-2 pb-3 md:pb-3.5 mt-2"
           >
             <p class="text-lg md:text-xl flex items-center">
               <SquareText class="size-8 md:size-10 pr-2 md:pr-3 text-[#13d373]" />
@@ -207,8 +207,8 @@ function rewrite() {
           <!-- Задачи -->
           <div
             v-if="stage === 'success'"
-            class="flex flex-col bg-[#131313] border border-[#292929] rounded-[40px] pt-2.5 pb-4 mt-2 overflow-hidden"
-            :class="hasTasksScrollbar ? 'pl-6' : 'px-6'"
+            class="flex flex-col bg-[#131313] border border-[#292929] rounded-[14px] md:rounded-[16.5px] pt-1.5 md:pt-2 pb-3 md:pb-3.5 mt-2 overflow-hidden"
+            :class="hasTasksScrollbar ? 'pl-4 md:pl-4.75' : 'px-4 md:px-4.75'"
           >
             <p class="text-lg md:text-xl flex items-center">
               <SquareCheck class="size-8 md:size-10 pr-2 md:pr-3 text-[#13d373]" />
@@ -221,7 +221,7 @@ function rewrite() {
               v-else
               ref="tasksRef"
               class="max-h-48 md:max-h-80 overflow-y-auto scrollbar-thumb-[#292929] scrollbar-thin"
-              :class="hasTasksScrollbar ? 'mr-6 xl:pr-6 xl:mr-0' : 'pr-6 xl:mr-6 xl:pr-0'"
+              :class="hasTasksScrollbar ? 'mr-5 md:mr-6 xl:pr-6 xl:mr-0' : 'pr-5 md:pr-6 xl:mr-6 xl:pr-0'"
             >
               <p
                 v-for="(task, index) in tasks"
