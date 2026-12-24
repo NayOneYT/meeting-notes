@@ -20,4 +20,4 @@ async function bootstrap() {
   )
   await app.listen(appConfig.port)
 }
-await bootstrap()
+bootstrap()
