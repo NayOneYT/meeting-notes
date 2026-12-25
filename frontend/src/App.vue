@@ -249,16 +249,14 @@ function rewrite() {
                   {{ GUIDE_EXAMPLE_TEXT }}
                 </p>
               </div>
-              <label class="group flex mt-1.5 md:mt-2 items-center gap-1.5 md:gap-2 font-medium cursor-pointer">
+              <label class="group flex mt-1.5 md:mt-2 items-center gap-1.5 font-medium cursor-pointer">
                 <input v-model="dontShowGuideNextTimeCheckbox" type="checkbox" class="peer sr-only" />
                 <div
-                  class="flex items-center size-3.75 md:size-4.75 bg-[#090909] rounded-[3.75px] md:rounded-[4.75px] border border-[#292929] text-black transition-all duration-200 peer-focus-visible:border-[#13d373] group-hover:border-[#13d373] peer-checked:border-[#13d373] peer-focus-visible:shadow-[0_0_6px_#13d373] group-hover:shadow-[0_0_6px_#13d373] peer-checked:bg-[#13d373]"
+                  class="flex items-center size-4.25 bg-[#090909] rounded-[4.25px] border border-[#292929] text-black transition-all duration-200 peer-focus-visible:border-[#13d373] group-hover:border-[#13d373] peer-checked:border-[#13d373] peer-focus-visible:shadow-[0_0_6px_#13d373] group-hover:shadow-[0_0_6px_#13d373] peer-checked:bg-[#13d373]"
                 >
                   <Check class="stroke-4 -mb-px" />
                 </div>
-                <span class="text-xs md:text-sm leading-4 md:leading-normal translate-y-px md:translate-y-0"
-                  >Не показывать при следующем посещении</span
-                >
+                <span class="text-sm leading-4 md:leading-normal">Не показывать при следующем посещении</span>
               </label>
             </div>
 
@@ -288,7 +286,7 @@ function rewrite() {
       <div v-else class="w-full md:w-190 text-center flex flex-col">
         <p class="text-xl md:text-2xl -mt-6.5 md:-mt-9">Что было на встрече?</p>
         <div
-          class="relative mt-5 md:mt-8 flex bg-[#131313] gap-1.5 md:gap-2 border border-[#292929] rounded-[22px] md:rounded-[26px] overflow-hidden"
+          class="relative mt-5 md:mt-8 flex bg-[#131313] gap-1.5 md:gap-2 border border-[#292929] rounded-[26px] overflow-hidden"
           :class="isMultiline ? 'flex-col' : ''"
         >
           <textarea
@@ -297,18 +295,18 @@ function rewrite() {
             :disabled="stage !== 'writing'"
             placeholder="Расшифровка встречи"
             rows="1"
-            class="w-full resize-none text-sm md:text-base py-3 md:py-3.5 scrollbar-thumb-[#292929] leading-5 md:leading-normal placeholder:select-none placeholder:text-[#ffffff66] scrollbar-thin"
-            :class="isMultiline ? 'px-5.5 md:px-6.5' : 'pl-5.5 md:pl-6.5'"
+            class="w-full resize-none pt-3.5 leading-5 md:leading-normal scrollbar-thumb-[#292929] placeholder:select-none placeholder:text-[#ffffff66] scrollbar-thin"
+            :class="[isMultiline ? 'px-6.5' : 'pl-6.5', !hasTextareaScrollbar ? 'pb-3.5' : '']"
             @keydown.enter.exact.prevent="onSubmit"
             @input="onInput"
           />
           <button
             :disabled="stage !== 'writing'"
-            :class="isMultiline ? 'self-end mb-1.5 md:mb-2' : 'self-center'"
-            class="bg-[#13d373] text-black not-disabled:cursor-pointer rounded-full mr-1.5 md:mr-2 p-1.25 md:p-1.5 hover:shadow-[0_0_6px_#13d373] focus-visible:shadow-[0_0_6px_#13d373] transition-all duration-200"
+            :class="isMultiline ? 'self-end mb-2' : 'self-center'"
+            class="bg-[#13d373] text-black not-disabled:cursor-pointer rounded-full mr-2 p-1.5 hover:shadow-[0_0_6px_#13d373] focus-visible:shadow-[0_0_6px_#13d373] transition-all duration-200"
             @click="onSubmit"
           >
-            <ArrowUpIcon class="size-5.5 md:size-6" />
+            <ArrowUpIcon class="size-6" />
           </button>
           <!-- Блюр шторка поля ввода -->
           <div
@@ -318,7 +316,7 @@ function rewrite() {
           />
         </div>
         <p
-          class="self-start text-sm md:text-base ml-5.5 md:ml-6.5 mt-0.5 md:mt-0.75 transition-all duration-200"
+          class="self-start text-sm md:text-base ml-6.5 mt-0.5 md:mt-0.75 transition-all duration-200"
           :class="transcript.length < MIN_LENGTH || transcript.length > MAX_LENGTH ? 'text-red-500' : 'text-[#13d373]'"
         >
           {{ transcript.length }}
