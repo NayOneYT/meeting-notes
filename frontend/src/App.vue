@@ -36,6 +36,25 @@ const isCopying = ref(false)
 const dontShowGuideNextTimeCheckbox = ref(false)
 const dontShowGuideNextTime = useLocalStorage("dontShowGuideNextTime", false)
 const guideStepTransitionDirection = ref<"backward" | "forward">("backward")
+const preloadedGuideImages: HTMLImageElement[] = []
+const areGuideImagesLoaded = ref(false)
+
+// Предварительно загружаем изображения гайда, чтобы избежать задержки их отображения
+function preloadGuideImage(src: string) {
+  const image = new Image()
+  image.src = src
+  preloadedGuideImages.push(image)
+  return image.decode()
+}
+
+if (!dontShowGuideNextTime.value) {
+  Promise.all([
+    preloadGuideImage(guide1Desk),
+    preloadGuideImage(guide1Mob),
+    preloadGuideImage(guide2Desk),
+    preloadGuideImage(guide2Mob)
+  ]).then(() => (areGuideImagesLoaded.value = true))
+}
 
 function goToPreviousStep() {
   guideStepTransitionDirection.value = "backward"
@@ -59,6 +78,7 @@ function goToNextStep() {
       guideStep.value = 3
       break
     case 3:
+      preloadedGuideImages.length = 0
       dontShowGuideNextTime.value = dontShowGuideNextTimeCheckbox.value
       displaysGuide.value = false
   }
@@ -183,9 +203,15 @@ function rewrite() {
     <div class="-z-1 absolute inset-0 opacity-3 bg-grid" />
 
     <Transition name="guide" mode="out-in">
+      <!-- Загрузка картинок гайда -->
+      <div v-if="!dontShowGuideNextTime && displaysGuide && !areGuideImagesLoaded">
+        <LoaderCircle class="size-12 text-[#13d373] animate-spin" />
+      </div>
+
       <!-- Гайд -->
       <div
-        v-if="!dontShowGuideNextTime && displaysGuide"
+        v-else-if="!dontShowGuideNextTime && displaysGuide"
+        v-show="areGuideImagesLoaded"
         class="relative w-full md:w-190 flex flex-col bg-[#131313] border border-[#292929] rounded-[14px] md:rounded-[16.5px] px-4 md:px-4.75 py-3 md:py-3.5"
       >
         <p class="flex flex-row items-center gap-1.5 md:gap-2">
