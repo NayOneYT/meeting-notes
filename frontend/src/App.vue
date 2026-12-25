@@ -98,7 +98,7 @@ async function copyExample() {
 
 const MAX_TEXTAREA_ROWS = 6
 const MIN_LENGTH = 50
-const MAX_LENGTH = 3000
+const MAX_LENGTH = 30000
 
 const stage = ref<"writing" | "loading" | "success" | "error">("writing")
 
@@ -346,7 +346,7 @@ function rewrite() {
           :class="transcript.length < MIN_LENGTH || transcript.length > MAX_LENGTH ? 'text-red-500' : 'text-[#13d373]'"
         >
           {{ transcript.length }}
-          <span class="text-[#ffffff66]"> / 3000</span>
+          <span class="text-[#ffffff66]"> / {{ MAX_LENGTH }}</span>
         </p>
       </div>
     </Transition>

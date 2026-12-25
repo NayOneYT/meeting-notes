@@ -2,7 +2,7 @@ import { Transform } from "class-transformer"
 import { IsString, Length } from "class-validator"
 
 const MIN_LENGTH = 50
-const MAX_LENGTH = 3000
+const MAX_LENGTH = 30000
 
 export class SummarizeDto {
   @IsString()
