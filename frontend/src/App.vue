@@ -384,7 +384,7 @@ function rewrite() {
             </p>
             <p
               lang="ru"
-              class="max-h-14 md:max-h-40 overflow-y-auto md:overflow-y-hidden scrollbar-thumb-[#292929] scrollbar-thin text-sm md:text-base text-justify hyphens-auto leading-4 md:leading-normal"
+              class="max-h-14 md:max-h-40 overflow-y-auto scrollbar-thumb-[#292929] scrollbar-thin text-sm md:text-base text-justify hyphens-auto leading-4 md:leading-normal"
             >
               {{ summary }}
             </p>
